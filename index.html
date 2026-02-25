@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller de Consumo de APIs JS</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-icon">🚀</div>
+    <div class="header-text">
+      <h1>Taller de Consumo de APIs JS</h1>
+      <p>Programación Web 2 — Profe. Jossy Tello</p>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav>
+    <button class="tab active" onclick="switchTab(0)">
+      <span class="tab-emoji">🖼️</span> Galería de Imágenes
+    </button>
+    <button class="tab" onclick="switchTab(1)">
+      <span class="tab-emoji">🌤️</span> App del Clima
+    </button>
+    <button class="tab" onclick="switchTab(2)">
+      <span class="tab-emoji">⚡</span> Pokédex
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ===== EJERCICIO 1: GALERÍA ===== -->
+    <div class="panel active" id="panel-0">
+
+      <div class="section-header">
+        <div class="ex-badge">Ejercicio 01</div>
+        <h2>🖼️ Galería de Imágenes</h2>
+        <p>Consumo de la API <strong>JSONPlaceholder</strong> usando <code>fetch</code> y <code>async/await</code> para mostrar fotos con su información.</p>
+      </div>
+
+      <div class="gallery-controls">
+        <button class="btn"     onclick="loadGallery(10)">Cargar 10 fotos</button>
+        <button class="btn-sec" onclick="loadGallery(20)">20 fotos</button>
+        <button class="btn-sec" onclick="loadGallery(50)">50 fotos</button>
+        <span class="count-label" id="gallery-count"></span>
+      </div>
+
+      <div class="loader"    id="gallery-loader">Cargando fotos desde la API... ⏳</div>
+      <div class="error-msg" id="gallery-error"></div>
+      <div id="gallery-grid"></div>
+
+    </div>
+
+
+    <!-- ===== EJERCICIO 2: CLIMA ===== -->
+    <div class="panel" id="panel-1">
+
+      <div class="section-header">
+        <div class="ex-badge">Ejercicio 02</div>
+        <h2>🌤️ App del Clima</h2>
+        <p>Busca cualquier ciudad y obtén la temperatura actual usando <strong>fetch</strong> con <code>async/await</code>.</p>
+      </div>
+
+      <div class="weather-wrapper">
+
+        <div>
+          <div class="search-box">
+            <input
+              class="inp"
+              id="city-input"
+              type="text"
+              placeholder="Ej: Bogotá, Lima, Madrid..."
+              onkeydown="if(event.key==='Enter') searchWeather()"
+            />
+            <button class="btn" id="weather-btn" onclick="searchWeather()">🔍 Buscar</button>
+          </div>
+
+          <div class="error-msg" id="weather-error"></div>
+          <div class="loader"    id="weather-loader">Buscando el clima... ⏳</div>
+
+          <div class="weather-card" id="weather-card">
+            <div class="city-name" id="w-city">—</div>
+            <div class="country"   id="w-country">—</div>
+            <div class="temp-big"  id="w-temp">—°C</div>
+            <div class="weather-desc" id="w-desc">—</div>
+            <div class="weather-stats">
+              <div class="stat">
+                <div class="stat-label">Sensación</div>
+                <div class="stat-val" id="w-feels">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Humedad</div>
+                <div class="stat-val" id="w-humidity">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Viento</div>
+                <div class="stat-val" id="w-wind">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Visibilidad</div>
+                <div class="stat-val" id="w-visibility">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="weather-hint">
+          <h3>💡 ¿Cómo obtener tu API key real?</h3>
+          <p>Para usar <strong>OpenWeatherMap</strong> en tu proyecto:</p>
+          <ul>
+            <li>Regístrate en <strong>openweathermap.org</strong></li>
+            <li>Ve a tu perfil → <strong>API keys</strong></li>
+            <li>Copia tu key gratuita</li>
+            <li>Úsala en la URL: <strong>?appid=TU_KEY</strong></li>
+          </ul>
+          <p style="margin-top:14px">
+            Esta demo usa <strong>wttr.in</strong>, una API pública que no necesita key,
+            perfecta para practicar el consumo de APIs. 😊
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ===== EJERCICIO 3: POKÉDEX ===== -->
+    <div class="panel" id="panel-2">
+
+      <div class="section-header">
+        <div class="ex-badge">Ejercicio 03</div>
+        <h2>⚡ Pokédex</h2>
+        <p>Busca cualquier Pokémon por nombre o número usando la <strong>PokéAPI</strong> con <code>fetch</code> y <code>async/await</code>.</p>
+      </div>
+
+      <div class="search-box" style="max-width:480px; margin-bottom:28px">
+        <input
+          class="inp"
+          id="poke-input"
+          type="text"
+          placeholder="Ej: pikachu, charizard, 25..."
+          onkeydown="if(event.key==='Enter') searchPoke()"
+        />
+        <button class="btn" id="poke-btn" onclick="searchPoke()">🔍 Buscar</button>
+      </div>
+
+      <div class="error-msg" id="poke-error"></div>
+      <div class="loader"    id="poke-loader">Buscando Pokémon... ⏳</div>
+
+      <div class="poke-layout">
+
+        <!-- Tarjeta principal -->
+        <div class="poke-card" id="poke-card">
+          <div class="poke-img-wrap">
+            <img id="poke-img" src="" alt="Imagen del Pokémon" />
+          </div>
+          <div class="poke-name"  id="poke-name">—</div>
+          <div class="poke-num"   id="poke-num">—</div>
+          <div class="poke-types" id="poke-types"></div>
+          <div class="poke-stats-grid">
+            <div class="poke-stat">
+              <div class="poke-stat-lbl">Altura</div>
+              <div class="poke-stat-val" id="poke-height">—</div>
+            </div>
+            <div class="poke-stat">
+              <div class="poke-stat-lbl">Peso</div>
+              <div class="poke-stat-val" id="poke-weight">—</div>
+            </div>
+            <div class="poke-stat">
+              <div class="poke-stat-lbl">Exp. Base</div>
+              <div class="poke-stat-val" id="poke-exp">—</div>
+            </div>
+            <div class="poke-stat">
+              <div class="poke-stat-lbl">Movimientos</div>
+              <div class="poke-stat-val" id="poke-moves">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalle -->
+        <div class="poke-detail-panel" id="poke-detail">
+
+          <div class="detail-section">
+            <h4>✨ Habilidades</h4>
+            <div class="ability-list" id="poke-abilities"></div>
+          </div>
+
+          <div class="detail-section">
+            <h4>📊 Estadísticas base</h4>
+            <div id="poke-base-stats"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- JavaScript -->
+  <script src="main.js"></script>
+
+</body>
+</html>
